@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>UB-04 Type of Bill (FL 4) &amp; Revenue Code (FL 42) Checker</title>
+  <meta name="description" content="Check UB-04 FL 4 Type of Bill, inpatient CL1/DTP*435 rules, NUBC FL 42 Revenue Codes (0100-0999) and Non-Covered limits offline inside browser RAM.">
+  <link rel="canonical" href="https://ub04.deepfundai.com/ub04-type-of-bill-revenue-code-checker/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UB-04 Type of Bill (FL 4) &amp; Revenue Code (FL 42) Checker">
+  <meta property="og:description" content="Check UB-04 FL 4 Type of Bill, inpatient CL1/DTP*435 rules, NUBC FL 42 Revenue Codes (0100-0999) and Non-Covered limits offline inside browser RAM.">
+  <meta property="og:url" content="https://ub04.deepfundai.com/ub04-type-of-bill-revenue-code-checker/">
+  <meta property="og:image" content="https://ub04.deepfundai.com/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UB-04 Type of Bill (FL 4) &amp; Revenue Code (FL 42) Checker">
+  <meta name="twitter:description" content="Check UB-04 FL 4 Type of Bill, inpatient CL1/DTP*435 rules, NUBC FL 42 Revenue Codes (0100-0999) and Non-Covered limits offline inside browser RAM.">
+  <meta name="twitter:image" content="https://ub04.deepfundai.com/og-cover.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "UB04Sheet Local — Type of Bill & Revenue Code Checker",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser (100% Client-Side)",
+    "url": "https://ub04.deepfundai.com/ub04-type-of-bill-revenue-code-checker/",
+    "image": "https://ub04.deepfundai.com/og-cover.jpg",
+    "description": "Check UB-04 FL 4 Type of Bill, inpatient CL1/DTP*435 rules, NUBC FL 42 Revenue Codes (0100-0999) and Non-Covered limits offline inside browser RAM.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-weight='900' font-size='21' fill='%23fff'%3EUB04%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles-base.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">UB04</span><span>UB04Sheet <span class="brand-sub">Local</span></span></a>
+      <div class="topbar-actions">
+        <span class="pill pill-ok pill-desktop">Zero Upload · CSP connect-src none</span>
+        <a class="btn btn-primary" href="/">Open Workbench</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <article class="seo-article card">
+      <h1>UB-04 Type of Bill (FL 4) &amp; NUBC Revenue Code (FL 42) Rejection Checker</h1>
+      <p>Top Medicare MAC and commercial payer institutional edits stem from malformed <code>CLM05</code> Type of Bill codes, missing inpatient admission/discharge fields, and invalid <code>SV201</code> Revenue Codes. UB04Sheet Local verifies every NUBC structural rule locally before you transmit your 837I file.</p>
+      <div class="seo-cta">
+        <a class="btn btn-primary" href="/?sample=mixed">Run Defect Checker Demo</a>
+        <a class="btn" href="/?tab=builder">Build Valid 837I Claim</a>
+      </div>
+      <h2>Common Institutional Edits Caught Instantly</h2>
+      <ul>
+        <li><strong>FL 4 Type of Bill Structure:</strong> Requires <code>CLM05-2 === 'A'</code>, legal facility prefix (<code>1</code> Hospital, <code>2</code> SNF, <code>3</code> Home Health, <code>4</code> Religious, <code>7</code> Clinic, <code>8</code> Special Facility/ASC/Hospice), valid classification, and single-character frequency (<code>0111</code>, <code>0131</code>, <code>0831</code>, <code>0329</code>).</li>
+        <li><strong>Inpatient Linkage (<code>11x / 12x / 18x / 21x</code>):</strong> Requires <code>DTP*435</code> Admission Date/Time plus <code>CL101</code> Admission Type (<code>1-5, 9</code>), <code>CL102</code> Source, and 2-digit <code>CL103</code> Discharge Status.</li>
+        <li><strong>FL 42 Revenue Codes (<code>SV201</code>):</strong> Enforces 4-digit codes in <code>0100-0999</code> and blocks reserved summary code <code>0001</code> when billed as a detail line.</li>
+        <li><strong>FL 44/46/48 Line Guardrails:</strong> Validates optional <code>HC/HP</code> + 5-character HCPCS/HIPPS codes, <code>UN/DA</code> positive units, and <code>0 &lt;= SV207 &lt;= SV203</code> Non-Covered charges.</li>
+      </ul>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="/">UB04Sheet Workbench</a>
+        <a href="/edi-837i-institutional-claim-validator/">837I Claim Validator</a>
+        <a href="/edi-837i-to-ub04-cms1450-pdf/">837I to UB-04 PDF</a>
+        <a href="/hipaa-offline-837i-viewer/">HIPAA Offline 837I Viewer</a>
+      </div>
+      <p>NOT affiliated with or endorsed by NUBC, AHA, or CMS. NOT a HIPAA clearinghouse, covered entity, or Business Associate (zero PHI leaves your browser RAM). Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>

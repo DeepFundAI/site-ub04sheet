@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>UB04Sheet Local — Offline X12 837I Validator &amp; UB-04 PDF</title>
+  <meta name="description" content="100% browser-local X12 837I (005010X223A2) institutional claim validator, Type of Bill &amp; Revenue Code scrubber, Clean splitter &amp; UB-04 PDF. Zero PHI.">
+  <link rel="canonical" href="https://ub04.deepfundai.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UB04Sheet Local — Offline X12 837I Validator &amp; UB-04 PDF">
+  <meta property="og:description" content="100% browser-local X12 837I (005010X223A2) institutional claim validator, Type of Bill &amp; Revenue Code scrubber, Clean splitter &amp; UB-04 PDF. Zero PHI.">
+  <meta property="og:url" content="https://ub04.deepfundai.com/">
+  <meta property="og:image" content="https://ub04.deepfundai.com/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UB04Sheet Local — Offline X12 837I Validator &amp; UB-04 PDF">
+  <meta name="twitter:description" content="100% browser-local X12 837I (005010X223A2) institutional claim validator, Type of Bill &amp; Revenue Code scrubber, Clean splitter &amp; UB-04 PDF. Zero PHI.">
+  <meta name="twitter:image" content="https://ub04.deepfundai.com/og-cover.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "UB04Sheet Local",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser (100% Client-Side)",
+    "url": "https://ub04.deepfundai.com/",
+    "image": "https://ub04.deepfundai.com/og-cover.jpg",
+    "description": "100% browser-local X12 837I (005010X223A2) institutional claim validator, Type of Bill & Revenue Code scrubber, Clean splitter & UB-04 PDF. Zero PHI.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-weight='900' font-size='21' fill='%23fff'%3EUB04%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles-base.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">UB04</span>
+        <span>UB04Sheet <span class="brand-sub">Local</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="pill pill-ok pill-desktop">Zero Upload · CSP connect-src none</span>
+        <button id="clearRamBtn" type="button" class="btn-danger">Clear RAM</button>
+        <button id="openPricingBtn" type="button">Pricing</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>X12 837I (005010X223A2) Institutional Claim Scrubber, Splitter &amp; UB-04 (CMS-1450) PDF</h1>
+        <p>Validate FL 4 Type of Bill, inpatient CL1/DTP*435, ICD-10-CM/POA, ICD-10-PCS, FL 42-48 SV2 revenue lines, 80840-Luhn NPIs &amp; exact-cent CLM02 totals strictly inside browser RAM. NOT affiliated with or endorsed by NUBC, AHA, or CMS. NOT a HIPAA clearinghouse, covered entity, or Business Associate (no BAA required — CSP connect-src 'none' keeps 100% PHI strictly inside browser RAM).</p>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="UB04Sheet Workbench Tabs">
+      <button id="tabBtn-audit" type="button" class="tab-btn active" role="tab" aria-selected="true">1. Validate &amp; Split</button>
+      <button id="tabBtn-builder" type="button" class="tab-btn" role="tab" aria-selected="false">2. 837I Builder</button>
+      <button id="tabBtn-pdf" type="button" class="tab-btn" role="tab" aria-selected="false">3. UB-04 PDF</button>
+    </nav>
+
+    <!-- TAB 1: VALIDATE & SPLIT -->
+    <section id="panel-audit" role="tabpanel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Load or Paste X12 837I (005010X223A2)</h2>
+          <div class="toolbar">
+            <label class="btn file-label" for="auditFileInput">Open .837 / .edi / .txt</label>
+            <input id="auditFileInput" type="file" accept=".837,.837i,.edi,.x12,.txt" class="sr-only">
+            <button id="sampleCleanBtn" type="button">Sample: Clean</button>
+            <button id="sampleMixedBtn" type="button">Sample: Mixed Defects</button>
+            <button id="sampleStressBtn" type="button">Sample: 26-Line / $99M</button>
+            <button id="validateBtn" type="button" class="btn-primary">Validate 837I</button>
+          </div>
+        </div>
+        <textarea id="auditRawInput" class="code-box" spellcheck="false" aria-label="Raw X12 837I EDI Input" placeholder="Paste raw X12 837I (005010X223A2) segments starting with ISA..."></textarea>
+        <div id="auditStatusBanner" class="notice mt-12" hidden></div>
+        <div id="cleanBlockNote" class="notice notice-err" hidden></div>
+        <div class="toolbar mt-12">
+          <button id="exportCleanBtn" type="button" class="btn-primary" disabled>Export Clean .837I</button>
+          <button id="exportRejectedBtn" type="button" disabled>Export Rejected .837I</button>
+          <button id="exportAuditCsvBtn" type="button" disabled>Export Audit CSV (BOM)</button>
+        </div>
+      </div>
+
+      <div id="auditKpis" class="kpi-grid"></div>
+
+      <div class="card">
+        <div class="card-head"><h3>Institutional Claims Summary (CLM Level)</h3></div>
+        <div class="table-wrap">
+          <table class="stack-mobile">
+            <thead>
+              <tr><th>Pat Ctrl (3a)</th><th>Status</th><th>FL 4 TOB</th><th>Patient</th><th>FL 56 NPI</th><th class="num">Lines / Pages</th><th class="num">CLM02 Total</th><th>UB-04 PDF</th></tr>
+            </thead>
+            <tbody id="auditClaimsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Envelope, TOB, Inpatient CL1, HI &amp; SV2 Audit Findings (Click row to inspect segment)</h3></div>
+        <div id="rawSegmentStrip" class="raw-strip" hidden></div>
+        <div class="table-wrap">
+          <table class="stack-mobile">
+            <thead>
+              <tr><th>Severity</th><th>Claim</th><th>Code</th><th>Field / Segment</th><th>Message</th></tr>
+            </thead>
+            <tbody id="auditIssuesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 837I BUILDER -->
+    <section id="panel-builder" role="tabpanel" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Build Compliant X12 837I (005010X223A2)</h2>
+          <div class="toolbar">
+            <button id="loadBuilderPresetBtn" type="button">Load Synthetic Preset</button>
+            <label class="btn file-label" for="builderCsvInput">Import Revenue Lines CSV</label>
+            <input id="builderCsvInput" type="file" accept=".csv,.txt" class="sr-only">
+            <button id="addRevenueLineBtn" type="button">+ Add Revenue Line</button>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="bBillingName">FL 1 Billing Facility Name *</label><input id="bBillingName" type="text"></div>
+          <div class="field"><label for="bBillingNpi">FL 56 Billing 10-Digit NPI *</label><input id="bBillingNpi" type="text" maxlength="10"></div>
+          <div class="field"><label for="bBillingTin">FL 5 Federal Tax ID (EIN) *</label><input id="bBillingTin" type="text" maxlength="9"></div>
+          <div class="field"><label for="bBillingAddr">Facility Street Address</label><input id="bBillingAddr" type="text"></div>
+          <div class="field"><label for="bBillingCity">Facility City</label><input id="bBillingCity" type="text"></div>
+          <div class="field"><label for="bBillingState">Facility State</label><input id="bBillingState" type="text" maxlength="2"></div>
+          <div class="field"><label for="bBillingZip">Facility ZIP</label><input id="bBillingZip" type="text" maxlength="10"></div>
+          <div class="field"><label for="bAttendLast">FL 76 Attending Last Name</label><input id="bAttendLast" type="text"></div>
+          <div class="field"><label for="bAttendFirst">FL 76 Attending First Name</label><input id="bAttendFirst" type="text"></div>
+          <div class="field"><label for="bAttendNpi">FL 76 Attending NPI</label><input id="bAttendNpi" type="text" maxlength="10"></div>
+          <div class="field"><label for="bPayerName">FL 50 Payer Name *</label><input id="bPayerName" type="text"></div>
+          <div class="field"><label for="bPayerId">Payer ID *</label><input id="bPayerId" type="text"></div>
+          <div class="field"><label for="bSubLast">FL 8/58 Patient Last Name *</label><input id="bSubLast" type="text"></div>
+          <div class="field"><label for="bSubFirst">FL 8/58 Patient First Name *</label><input id="bSubFirst" type="text"></div>
+          <div class="field"><label for="bSubId">FL 60 Member ID *</label><input id="bSubId" type="text"></div>
+          <div class="field"><label for="bSubDob">FL 10 Patient DOB (YYYY-MM-DD)</label><input id="bSubDob" type="text" placeholder="1968-05-14"></div>
+          <div class="field"><label for="bSubGender">FL 11 Sex (M/F/U)</label><input id="bSubGender" type="text" maxlength="1" placeholder="M"></div>
+          <div class="field"><label for="bGroupNum">FL 62 Group Number</label><input id="bGroupNum" type="text"></div>
+          <div class="field"><label for="bClaimControl">FL 3a Patient Control # *</label><input id="bClaimControl" type="text"></div>
+          <div class="field"><label for="bMrn">FL 3b Medical Record # (MRN)</label><input id="bMrn" type="text"></div>
+          <div class="field"><label for="bTypeOfBill">FL 4 Type of Bill (e.g. 0111) *</label><input id="bTypeOfBill" type="text" maxlength="4" placeholder="0111"></div>
+          <div class="field"><label for="bStmtFrom">FL 6 Statement From *</label><input id="bStmtFrom" type="text" placeholder="2026-12-14"></div>
+          <div class="field"><label for="bStmtThru">FL 6 Statement Through *</label><input id="bStmtThru" type="text" placeholder="2026-12-17"></div>
+          <div class="field"><label for="bAdmitDate">FL 12 Admission Date (Inpat)</label><input id="bAdmitDate" type="text" placeholder="2026-12-14"></div>
+          <div class="field"><label for="bAdmitType">FL 14 Admit Type (1-5,9)</label><input id="bAdmitType" type="text" maxlength="1" placeholder="1"></div>
+          <div class="field"><label for="bAdmitSrc">FL 15 Admit Source (1-9,A-F)</label><input id="bAdmitSrc" type="text" maxlength="1" placeholder="1"></div>
+          <div class="field"><label for="bDischarge">FL 17 Discharge Status (01..)</label><input id="bDischarge" type="text" maxlength="2" placeholder="01"></div>
+          <div class="field"><label for="bPrinDiag">FL 67 Principal ICD-10-CM *</label><input id="bPrinDiag" type="text" placeholder="J189"></div>
+          <div class="field"><label for="bPrinPoa">FL 67 POA (Y/N/U/W/1)</label><input id="bPrinPoa" type="text" maxlength="1" placeholder="Y"></div>
+          <div class="field"><label for="bOtherDiags">FL 67A Other Dx (Code:POA)</label><input id="bOtherDiags" type="text" placeholder="E119:Y, I10:Y"></div>
+          <div class="field"><label for="bPrinPcs">FL 74 Principal ICD-10-PCS</label><input id="bPrinPcs" type="text" maxlength="7" placeholder="0BH17EZ"></div>
+          <div class="field"><label for="bPrinPcsDate">FL 74 Procedure Date</label><input id="bPrinPcsDate" type="text" placeholder="2026-12-15"></div>
+          <div class="field"><label for="bPriorAuth">FL 63 Prior Auth #</label><input id="bPriorAuth" type="text"></div>
+          <div class="field"><label for="bRemarks">FL 80 Claim Remarks (NTE)</label><input id="bRemarks" type="text"></div>
+        </div>
+
+        <h3 class="mt-12">FL 42–48 Institutional Revenue Lines (SV2)</h3>
+        <div class="table-wrap mt-12">
+          <table class="stack-mobile">
+            <thead>
+              <tr><th>42 Rev *</th><th>44 HCPCS/HIPPS</th><th>45 Date *</th><th>Basis *</th><th>46 Units *</th><th>47 Charge *</th><th>48 Non-Cov</th><th>Action</th></tr>
+            </thead>
+            <tbody id="builderLinesBody"></tbody>
+          </table>
+        </div>
+
+        <div id="builderErrors" class="notice notice-err mt-12" hidden></div>
+        <div id="builderDirtyBanner" class="notice notice-warn mt-12" hidden></div>
+
+        <div class="toolbar mt-12">
+          <button id="generate837Btn" type="button" class="btn-primary">Generate 837I</button>
+          <button id="builderDownloadBtn" type="button" disabled>Download .837I</button>
+          <button id="builderSendToAuditBtn" type="button" disabled>Send to Tab 1 Validator</button>
+        </div>
+        <textarea id="builderOutputPreview" class="code-box mt-12" readonly aria-label="Generated X12 837I Output" placeholder="Click Generate 837I to preview validated 005010X223A2 output..."></textarea>
+      </div>
+    </section>
+
+    <!-- TAB 3: UB-04 (CMS-1450)-COMPATIBLE VECTOR PDF -->
+    <section id="panel-pdf" role="tabpanel" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>UB-04 (CMS-1450)-Compatible Vector PDF (Pre-Flight Review Copy)</h2>
+          <div class="toolbar">
+            <select id="pdfClaimSelect" aria-label="Select Institutional Claim for UB-04 PDF"></select>
+            <label class="check-inline"><input id="pdfMaskIdsCheck" type="checkbox" checked><span>Mask Member ID</span></label>
+            <button id="downloadSinglePdfBtn" type="button" class="btn-primary" disabled>Download Selected PDF</button>
+            <button id="downloadAllPdfBtn" type="button" disabled>Download Batch PDF</button>
+            <button id="pdfClearRamBtn" type="button" class="btn-danger">Clear RAM</button>
+          </div>
+        </div>
+        <div class="notice">100% pure-code vector US Letter PDF (22 revenue lines per page + 0001 TOTALS row, automatic continuation Page X of N, zero scanned form images). NOT an Official NUBC/CMS Form — NOT affiliated with or endorsed by NUBC (National Uniform Billing Committee), AHA (American Hospital Association), or CMS.</div>
+        <div id="ub04PreviewStage"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="/">UB04Sheet Workbench</a>
+        <a href="/edi-837i-institutional-claim-validator/">837I Institutional Validator</a>
+        <a href="/edi-837i-to-ub04-cms1450-pdf/">837I to UB-04 PDF</a>
+        <a href="/ub04-type-of-bill-revenue-code-checker/">TOB &amp; Revenue Code Checker</a>
+        <a href="/hipaa-offline-837i-viewer/">HIPAA Offline 837I Viewer</a>
+        <a href="https://clear835.deepfundai.com/" rel="noopener">Clear835 (835 ERA)</a>
+        <a href="https://claim1500.deepfundai.com/" rel="noopener">Claim1500 (837P)</a>
+        <a href="https://dental837.deepfundai.com/" rel="noopener">Dental837 (837D)</a>
+      </div>
+      <p><strong>Compliance Notice:</strong> UB04Sheet Local is 100% browser-local (enforced via HTTP <code>CSP connect-src 'none'</code>). NOT affiliated with or endorsed by NUBC (National Uniform Billing Committee), AHA (American Hospital Association), or CMS. NOT a HIPAA clearinghouse, covered entity, or Business Associate (no BAA required — CSP connect-src 'none' keeps 100% PHI strictly inside browser RAM). Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    </div>
+  </footer>
+
+  <div id="pricingModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pricingModalTitle" hidden>
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 id="pricingModalTitle">UB04Sheet Local — Free Preview &amp; Planned Lifetime Pricing</h2>
+        <button id="closePricingBtn" type="button">Close (Esc)</button>
+      </div>
+      <div id="pricingModalBody"></div>
+    </div>
+  </div>
+
+  <script src="/checkout-config.js"></script>
+  <script type="module" src="/src/app.mjs"></script>
+</body>
+</html>

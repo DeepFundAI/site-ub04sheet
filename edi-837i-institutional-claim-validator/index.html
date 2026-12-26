@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>X12 837I Institutional Claim Validator &amp; Splitter | UB04Sheet</title>
+  <meta name="description" content="Validate X12 837I (005010X223A2) institutional claims offline in browser RAM. Catch bad Type of Bill, Revenue Code, NPI &amp; CLM02 errors before upload.">
+  <link rel="canonical" href="https://ub04.deepfundai.com/edi-837i-institutional-claim-validator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="X12 837I Institutional Claim Validator &amp; Splitter | UB04Sheet">
+  <meta property="og:description" content="Validate X12 837I (005010X223A2) institutional claims offline in browser RAM. Catch bad Type of Bill, Revenue Code, NPI &amp; CLM02 errors before upload.">
+  <meta property="og:url" content="https://ub04.deepfundai.com/edi-837i-institutional-claim-validator/">
+  <meta property="og:image" content="https://ub04.deepfundai.com/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="X12 837I Institutional Claim Validator &amp; Splitter | UB04Sheet">
+  <meta name="twitter:description" content="Validate X12 837I (005010X223A2) institutional claims offline in browser RAM. Catch bad Type of Bill, Revenue Code, NPI &amp; CLM02 errors before upload.">
+  <meta name="twitter:image" content="https://ub04.deepfundai.com/og-cover.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "UB04Sheet Local — X12 837I Validator & Splitter",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser (100% Client-Side)",
+    "url": "https://ub04.deepfundai.com/edi-837i-institutional-claim-validator/",
+    "image": "https://ub04.deepfundai.com/og-cover.jpg",
+    "description": "Validate X12 837I (005010X223A2) institutional claims offline in browser RAM. Catch bad Type of Bill, Revenue Code, NPI & CLM02 errors before upload.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-weight='900' font-size='21' fill='%23fff'%3EUB04%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles-base.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">UB04</span><span>UB04Sheet <span class="brand-sub">Local</span></span></a>
+      <div class="topbar-actions">
+        <span class="pill pill-ok pill-desktop">Zero Upload · CSP connect-src none</span>
+        <a class="btn btn-primary" href="/">Open Workbench</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <article class="seo-article card">
+      <h1>Browser-Local X12 837I (005010X223A2) Institutional Claim Validator &amp; Splitter</h1>
+      <p>Clearinghouses reject entire hospital and SNF 837I batches when a single claim has an invalid FL 4 Type of Bill, a missing inpatient <code>CL1</code> or <code>DTP*435</code> admission date, a reserved <code>0001</code> revenue line, or an unbalanced <code>SV203</code> total. UB04Sheet Local scrubs every segment in browser RAM and splits Clean vs. Rejected claims before transmission.</p>
+      <div class="seo-cta">
+        <a class="btn btn-primary" href="/?sample=mixed">Try Mixed Defects Sample</a>
+        <a class="btn" href="/?tab=builder">Open 837I Builder</a>
+      </div>
+      <h2>005010X223A2 Pre-Flight Rules Checked Locally</h2>
+      <ul>
+        <li><strong>Strict Institutional Envelope Guard:</strong> Verifies <code>ST01=837</code>, <code>GS08=005010X223A2</code>, <code>ST03=005010X223A2</code>, and <code>SE01/GE01/IEA01</code> counts; blocks accidental 837P, 837D, or 835 uploads.</li>
+        <li><strong>FL 4 Type of Bill &amp; Inpatient Linkage:</strong> Enforces <code>CLM05-2==='A'</code>, legal NUBC facility/classification/frequency codes, and mandatory <code>CL101/CL102/CL103</code> + <code>DTP*435</code> for inpatient <code>11x/12x/18x/21x</code> stays.</li>
+        <li><strong>Exact-Cent BigInt Balancing:</strong> Verifies <code>CLM02 === Sum(SV203)</code> to the penny up to <code>$99,999,999.99</code> and enforces <code>0 &lt;= SV207 &lt;= SV203</code> Non-Covered limits.</li>
+        <li><strong>Clean / Rejected Batch Splitting:</strong> Outputs a compliant Clean <code>.837I</code> with recalculated envelope counts (hard-blocked if 0 clean claims) plus a UTF-8 BOM formula-safe Audit CSV.</li>
+      </ul>
+      <h2>Part of the Zero-Upload US Healthcare X12 Suite</h2>
+      <p>Pair UB04Sheet Local with <a href="https://clear835.deepfundai.com/" rel="noopener">Clear835 (835 ERA)</a>, <a href="https://claim1500.deepfundai.com/" rel="noopener">Claim1500 (837P CMS-1500)</a>, and <a href="https://dental837.deepfundai.com/" rel="noopener">Dental837 (837D ADA J430)</a>.</p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="/">UB04Sheet Workbench</a>
+        <a href="/edi-837i-to-ub04-cms1450-pdf/">837I to UB-04 PDF</a>
+        <a href="/ub04-type-of-bill-revenue-code-checker/">TOB &amp; Revenue Code Checker</a>
+        <a href="/hipaa-offline-837i-viewer/">HIPAA Offline 837I Viewer</a>
+      </div>
+      <p>NOT affiliated with or endorsed by NUBC, AHA, or CMS. NOT a HIPAA clearinghouse, covered entity, or Business Associate (zero PHI leaves your browser RAM). Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>
